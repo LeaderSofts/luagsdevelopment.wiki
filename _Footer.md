@@ -1,34 +1,39 @@
-FOR i = 1 TO jnMaxLine
+local static function calcular(a,b,op)
 
-	CREATE CURSOR Xloc ( line1 character(254) , line2 character(254) )
-	INSERT INTO Xloc (line1,line2) VALUES ( jaJSon[i],jaJSon[i+1] )
-	CREATE CURSOR Xgeral(info character(254) )
-	*c = STR(jaJSon[i])
-	c = jaJSon[i]
-	MESSAGEBOX(c)
-	INSERT INTO Xgeral(info) VALUES (c)
+	local tipoOperacao
+	local resultado
 
-	SELECT * FROM Xgeral INTO CURSOR Xloc2 WHERE Xgeral = ' "start_address" : %'
-	BROWSE
-	SELECT * FROM Xloc INTO CURSOR Xloc2 WHERE Xloc.table = "%"start_address" : %"
-	jaJTempLine = ALINES(jsLsd,loc2) && Percorrer cada linha da tabela
-	if('"end_adress" :  "' = jaJTempLine )then
-		if(jaJTempLine == lcTempOrigem)then
-			MESSAGEBOX("Origem: " + jsLsd[i] )
-			CREATE TABLE leandro ( linhaInfo varchar(254) NOT NULL, linhaInfo1 character(254) NOT NULL)
-			INSERT INTO leandro(linhaInfo) VALUES (jsLsd[i],jsLsd[i+1] )
-		ELSE
-			MESSAGEBOX("Não foi possível criar a tabela")
-		ENDIF
-	endif
+	if op == '+' then
+		tipoOperacao = "adição"
+	else if op == "-" then
+		tipoOperacao = "subtração"
+	else if op == "x" then
+		tipoOperacao = "multiplicação"
+	else if op == "*" then
+		tipoOperacao = "multiplicação"
+	else if op == "/" then
+		tipoOperacao = "divisão"
+	else
+		print("Operação inválida! Utilize '+','-','*' ou '/' ")
+	end
 
-	
-	lsd = STREXTRACT(jaJSon[i],'"duration" : {;
-                  "text" : ",')
-	IF ( LEN(lsd) = 0 ) THEN
-		MESSAGEBOX("Valor não encontrado!")
-	ENDIF
+        if op == '+' then resultado = a+b
+	else if op == "-" then	then resultado = a-b
+	else if op == "x" then	then resultado = a*b
+	else if op == "*" then	then resultado = a*b
+	else if op == "/" then	then resultado = a/b
+	else
+		print("Operação inválida! Utilize '+','-','*' ou '/' ")
+	end
 
+	print ("O resultado da " .. tipoOperacao .. 'é' .. resultado ..!)
 
-	
-ENDFOR
+end
+
+function main()
+
+  
+
+end
+
+main()
